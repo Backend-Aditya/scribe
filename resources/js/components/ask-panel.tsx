@@ -1,5 +1,10 @@
 import type { FormEvent } from 'react';
 import { useState } from 'react';
+import {
+    AnswerText,
+    MarkerNumber,
+    markerColor,
+} from '@/components/marked-text';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,6 +17,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { useAnswerStream } from '@/hooks/use-answer-stream';
+import { cn } from '@/lib/utils';
 
 export function AskPanel() {
     const [question, setQuestion] = useState('');
@@ -57,29 +63,37 @@ export function AskPanel() {
                     <p
                         aria-live="polite"
                         aria-busy={streaming}
-                        className="leading-relaxed whitespace-pre-wrap"
+                        className="max-w-prose text-lg leading-relaxed whitespace-pre-wrap"
                     >
-                        {answer?.text ?? text}
+                        <AnswerText text={answer?.text ?? text} />
                     </p>
                 )}
 
                 {answer && answer.citations.length > 0 && (
-                    <ol className="flex flex-col gap-2">
+                    <ol className="flex flex-col">
                         {answer.citations.map((citation) => (
                             <li
                                 key={citation.chunk_id}
-                                className="flex gap-3 rounded-lg border p-3 text-sm"
+                                className="flex gap-3 border-t py-3 text-sm"
                             >
-                                <span className="font-medium tabular-nums">
-                                    [{citation.marker}]
-                                </span>
+                                <MarkerNumber
+                                    marker={citation.marker}
+                                    className="self-start"
+                                />
                                 <div className="flex min-w-0 flex-col gap-1">
                                     <span className="font-medium">
                                         {citation.heading}
                                     </span>
-                                    <span className="text-muted-foreground">
-                                        {citation.excerpt}
-                                    </span>
+                                    <p className="max-w-prose font-serif text-base leading-relaxed">
+                                        <mark
+                                            className={cn(
+                                                'marked',
+                                                markerColor(citation.marker),
+                                            )}
+                                        >
+                                            {citation.excerpt}
+                                        </mark>
+                                    </p>
                                 </div>
                             </li>
                         ))}
@@ -91,7 +105,7 @@ export function AskPanel() {
                         {answer.from_cache && (
                             <Badge variant="secondary">From cache</Badge>
                         )}
-                        <span className="tabular-nums">
+                        <span>
                             {(
                                 answer.usage.input_tokens +
                                 answer.usage.output_tokens

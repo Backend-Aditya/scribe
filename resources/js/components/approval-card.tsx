@@ -36,7 +36,7 @@ export function ApprovalCard({ approval }: { approval: Approval }) {
                             {name}
                         </dt>
                         {/* Shown as plain text: a model wrote it, so it is never rendered as markup. */}
-                        <dd className="max-h-64 overflow-y-auto break-words whitespace-pre-wrap">
+                        <dd className="max-h-64 overflow-y-auto font-serif text-base break-words whitespace-pre-wrap">
                             {typeof value === 'string'
                                 ? value
                                 : JSON.stringify(value)}

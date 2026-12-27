@@ -94,7 +94,15 @@ export default function Dashboard({
                                 `, plus ${usage.unpriced_calls} calls to models without a configured price`}
                         </CardDescription>
                     </CardHeader>
-                    <CardContent className="overflow-x-auto">
+                    <CardContent className="flex flex-col gap-4 overflow-x-auto">
+                        {usage.token_budget !== null && (
+                            <progress
+                                aria-label="Share of the monthly token budget used"
+                                value={usage.tokens}
+                                max={usage.token_budget}
+                                className="h-2 w-full overflow-hidden rounded-sm bg-muted [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:bg-primary"
+                            />
+                        )}
                         {usage.models.length === 0 ? (
                             <p className="text-sm text-muted-foreground">
                                 No model calls yet this month.
@@ -123,7 +131,7 @@ export default function Dashboard({
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="tabular-nums">
+                                <tbody>
                                     {usage.models.map((row) => (
                                         <tr
                                             key={`${row.operation}-${row.provider}-${row.model}`}

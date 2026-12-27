@@ -9,9 +9,12 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    /* Only for text quoted from a document, so a reader can tell source from interface. */
+    --font-serif: 'Literata', ui-serif, Georgia, serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -51,6 +54,12 @@
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
 
+    --color-ink: #16243a;
+    --color-desk: var(--desk);
+    --color-marker-1: #f7d154;
+    --color-marker-2: #a9d2f3;
+    --color-marker-3: #f5b8c4;
+
     --color-sidebar: var(--sidebar);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar-primary: var(--sidebar-primary);
@@ -62,74 +71,76 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --background: #eef2f1;
+    --foreground: #16243a;
+    --card: #ffffff;
+    --card-foreground: #16243a;
+    --popover: #ffffff;
+    --popover-foreground: #16243a;
+    --primary: #0f6b5e;
+    --primary-foreground: #ffffff;
+    --secondary: #e0e9e6;
+    --secondary-foreground: #16243a;
+    --muted: #e4ebe9;
+    --muted-foreground: #516072;
+    --accent: #dfeae7;
+    --accent-foreground: #16243a;
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
+    --border: #d2dcd9;
+    --input: #b9c7c3;
+    --ring: #0f6b5e;
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
     --chart-4: oklch(0.828 0.189 84.429);
     --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --radius: 0.375rem;
+    --sidebar: var(--desk);
+    --sidebar-foreground: #e3efec;
+    --sidebar-primary: #f7d154;
+    --sidebar-primary-foreground: #16243a;
+    --sidebar-accent: rgb(255 255 255 / 0.13);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgb(255 255 255 / 0.18);
+    --sidebar-ring: #f7d154;
+    --desk: #0e4f47;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: #0f1d24;
+    --foreground: #e9f0ee;
+    --card: #16282f;
+    --card-foreground: #e9f0ee;
+    --popover: #16282f;
+    --popover-foreground: #e9f0ee;
+    --primary: #7fd0bf;
+    --primary-foreground: #0f1d24;
+    --secondary: #233a42;
+    --secondary-foreground: #e9f0ee;
+    --muted: #1e333b;
+    --muted-foreground: #a3b5b8;
+    --accent: #233a42;
+    --accent-foreground: #e9f0ee;
     --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
+    --destructive-foreground: #ff9a8f;
+    --border: #2b434b;
+    --input: #3d5a63;
+    --ring: #7fd0bf;
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
     --chart-3: oklch(0.769 0.188 70.08);
     --chart-4: oklch(0.627 0.265 303.9);
     --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+    --sidebar: var(--desk);
+    --sidebar-foreground: #e3efec;
+    --sidebar-primary: #f7d154;
+    --sidebar-primary-foreground: #16243a;
+    --sidebar-accent: rgb(255 255 255 / 0.13);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgb(255 255 255 / 0.18);
+    --sidebar-ring: #f7d154;
+    --desk: #0b3b36;
 }
 
 @layer base {
@@ -139,5 +150,31 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+/* A passage marked with a highlighter. The colour comes from the background utility next to it. */
+@utility marked {
+    padding-inline: 0.2em;
+    margin-inline: -0.2em;
+    border-radius: 0.15em;
+    color: var(--color-ink);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+@utility marker-fade {
+    animation: marker-fade 600ms ease-out both;
+}
+
+@keyframes marker-fade {
+    from {
+        background-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marker-fade {
+        animation: none;
     }
 }
