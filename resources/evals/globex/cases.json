@@ -1,0 +1,39 @@
+[
+    {
+        "question": "What monthly uptime is guaranteed for production clusters?",
+        "facts": ["99.95 percent monthly uptime"]
+    },
+    {
+        "question": "What credit do customers receive for downtime?",
+        "facts": ["10 percent of the monthly fee"]
+    },
+    { "question": "When are invoices due?", "facts": ["due within 30 days"] },
+    {
+        "question": "When are accounts suspended for an overdue invoice?",
+        "facts": ["45 days overdue"]
+    },
+    {
+        "question": "How long until prepaid annual plans are refunded after cancellation?",
+        "facts": ["within 20 working days"]
+    },
+    {
+        "question": "Are SMS codes accepted for administrators?",
+        "facts": ["SMS codes are not accepted"]
+    },
+    {
+        "question": "How often do database backups run?",
+        "facts": ["every six hours"]
+    },
+    {
+        "question": "How quickly are restore requests started?",
+        "facts": ["within two hours"]
+    },
+    {
+        "question": "When are security incidents reported to affected customers?",
+        "facts": ["within 72 hours"]
+    },
+    {
+        "question": "What is the meal allowance for travelling employees?",
+        "facts": []
+    }
+]

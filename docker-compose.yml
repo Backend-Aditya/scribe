@@ -1,0 +1,83 @@
+name: scribe
+
+# Local backing services. Ports avoid the defaults so other projects can keep running.
+x-app: &app
+    build: .
+    image: scribe-app
+    profiles: ['app']
+    env_file: .env
+    environment:
+        DB_HOST: postgres
+        DB_PORT: 5432
+        REDIS_HOST: redis
+        REDIS_PORT: 6379
+        OTEL_PHP_AUTOLOAD_ENABLED: ${OTEL_PHP_AUTOLOAD_ENABLED:-false}
+        OTEL_EXPORTER_OTLP_ENDPOINT: http://observability:4318
+    volumes:
+        - ./storage/oauth-private.key:/app/storage/oauth-private.key:ro
+        - ./storage/oauth-public.key:/app/storage/oauth-public.key:ro
+        - uploads:/app/storage/app/private
+    depends_on:
+        postgres: { condition: service_healthy }
+        redis: { condition: service_healthy }
+
+services:
+    postgres:
+        image: pgvector/pgvector:pg17
+        environment:
+            POSTGRES_USER: scribe
+            POSTGRES_PASSWORD: scribe
+            POSTGRES_DB: scribe
+        ports:
+            - '127.0.0.1:54330:5432'
+        volumes:
+            - postgres-data:/var/lib/postgresql/data
+            - ./docker/postgres/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U scribe -d scribe']
+            interval: 5s
+            timeout: 3s
+            retries: 10
+
+    redis:
+        image: redis:8.12.2-alpine
+        command: ['redis-server', '--appendonly', 'yes']
+        ports:
+            - '127.0.0.1:6390:6379'
+        volumes:
+            - redis-data:/data
+        healthcheck:
+            test: ['CMD', 'redis-cli', 'ping']
+            interval: 5s
+            timeout: 3s
+            retries: 10
+
+    # Grafana, Tempo, Loki and Prometheus in one container: docker compose --profile observability up -d
+    observability:
+        image: grafana/otel-lgtm:0.44.0
+        profiles: ['observability']
+        ports:
+            - '127.0.0.1:3030:3000'
+            - '127.0.0.1:4328:4318'
+
+    # The production image, run locally: docker compose --profile app up --build
+    web:
+        <<: *app
+        ports:
+            - '127.0.0.1:8000:8080'
+
+    horizon:
+        <<: *app
+        command: ['php', 'artisan', 'horizon']
+        healthcheck: { disable: true }
+        stop_grace_period: 2m
+
+    scheduler:
+        <<: *app
+        command: ['php', 'artisan', 'schedule:work']
+        healthcheck: { disable: true }
+
+volumes:
+    uploads:
+    postgres-data:
+    redis-data:
